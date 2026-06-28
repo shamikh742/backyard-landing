@@ -1,53 +1,105 @@
-/* ====== HERO SECTION - FULL RESPONSIVE ====== */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+  font-family: 'Segoe UI', Arial, sans-serif; 
+}
+
 .hero {
-  min-height: 100vh; /* Poori screen */
-  background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80') no-repeat center/cover;
-  position: relative; /* Navbar ko upar lane ke liye zaroori */
+  min-height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+              url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80') center/cover;
+  color: white;
   display: flex;
   align-items: center;
-  padding: 100px 5% 60px; /* Upar 100px taake navbar ke neeche text aa jaye */
-  box-sizing: border-box;
+  padding: 40px 20px;
 }
 
-/* NAVBAR KO IMAGE KE UPAR LAO */
-.navbar {
-  position: absolute; /* YE LINE GAME CHANGER HAI */
-  top: 0;
-  left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: space-between; /* Logo left, Menu right */
-  align-items: center;
-  padding: 20px 5%;
-  z-index: 10; /* Sabse upar */
-  background: rgba(0,0,0,0.1); /* Halka sa transparent */
-}
-.navbar .logo { color: white; font-weight: bold; font-size: 22px; }
-.navbar ul { display: flex; list-style: none; gap: 20px; }
-.navbar ul a { color: white; text-decoration: none; }
-
-/* TEXT KO CUT HONE SE BACHO */
-.hero-content {
+.container {
   max-width: 1200px;
+  margin: auto;
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1fr 1fr; /* Laptop: 2 Column */
+  gap: 50px;
   align-items: center;
 }
-.hero-text h1 {
-  font-size: clamp(36px, 6vw, 52px); /* Mobile=36px, Desktop=52px */
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0,0,0,0.6); /* Parhne me aasan */
-  line-height: 1.2;
-}
-.hero-text p { color: #eee; font-size: clamp(15px, 2vw, 18px); margin: 15px 0; }
 
-/* MOBILE KE LIYE */
-@media (max-width: 992px) {
-  .hero-content {
-    grid-template-columns: 1fr; /* 2 column -> 1 column */
-    text-align: center;
+.tag { 
+  color: #00ff88; 
+  font-weight: 700; 
+  letter-spacing: 2px; 
+  font-size: 14px;
+}
+.hero h1 { 
+  font-size: clamp(2rem, 5vw, 2.8rem); /* Mobile pe khud chota ho jayega */
+  margin: 15px 0; 
+  line-height: 1.2; 
+}
+.hero p { 
+  opacity: 0.9; 
+  margin-bottom: 25px; 
+  line-height: 1.6;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+}
+
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btns button {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+  font-size: 1rem;
+}
+.btn-primary { background: #00aaff; color: white; }
+.btn-primary:hover { background: #0088cc; }
+.btn-secondary { background: transparent; color: white; border: 2px solid white; }
+.btn-secondary:hover { background: white; color: black; }
+
+.form-box {
+  background: rgba(0,0,0,0.75);
+  padding: 35px;
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+  width: 100%; /* Mobile pe full width le lega */
+}
+.form-box h3 { 
+  text-align: center; 
+  margin-bottom: 20px; 
+  letter-spacing: 1px;
+}
+.form-box input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px; /* iPhone zoom issue fix */
+}
+.form-box button {
+  width: 100%;
+  padding: 14px;
+  background: #00aaff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.form-box button:hover { background: #0088cc; }
+
+/* ========= Mobile Responsive: 768px se neeche ========= */
+@media (max-width: 768px) {
+  .container { 
+    grid-template-columns: 1fr; /* 2 Column -> 1 Column */
+    text-align: center; 
+    gap: 30px;
   }
-  .navbar ul { display: none; } /* Mobile pe menu chupao, Hamburger baad me banayenge */
+  .hero { padding: 30px 15px; }
+  .btns { justify-content: center; }
+  .form-box { margin-top: 10px; padding: 25px 20px; }
 }
