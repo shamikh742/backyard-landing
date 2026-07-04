@@ -1,105 +1,49 @@
-* { 
-  margin: 0; 
-  padding: 0; 
-  box-sizing: border-box; 
-  font-family: 'Segoe UI', Arial, sans-serif; 
-}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, sans-serif; }
+body { line-height: 1.6; background: #0a0a0a; } /* Dark fallback */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.img-wrap { margin: 30px 0; }
+.img-wrap img { width: 100%; max-width: 600px; border-radius: 12px; display: block; margin: 0 auto; } /* Center + Responsive */
+h1, h2, h3 { font-weight: 700; }
+p { color: #666; }
+.btn { padding: 14px 30px; border-radius: 50px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+.btn-blue { background: #00FF88; color: #000; } /* Hacker Green */
+.btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
 
+/* 1. HERO SECTION - Dark Hacker BG */
 .hero {
-  min-height: 100vh;
-  background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
-              url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80') center/cover;
-  color: white;
-  display: flex;
-  align-items: center;
-  padding: 40px 20px;
+  background-color: #0a0a0a; /* Pic na aaye to ye color */
+  background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070'); 
+  background-position: center;
+  background-size: cover;
+  color: #fff; text-align: center; padding: 80px 20px;
 }
+.hero .logo { font-size: 20px; letter-spacing: 2px; font-weight: 700; margin-bottom: 20px; color: #00FF88; }
+.hero h1 { font-size: clamp(32px, 8vw, 52px); margin-bottom: 20px; } /* Mobile pe auto chota */
+.hero p { max-width: 600px; margin: 0 auto 30px; color: #ccc; font-size: clamp(15px, 3vw, 16px); }
+.hero .btns { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
 
-.container {
-  max-width: 1200px;
-  margin: auto;
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr; /* Laptop: 2 Column */
-  gap: 50px;
-  align-items: center;
+.glass-card {
+  background: rgba(20,20,20,0.5); backdrop-filter: blur(10px); border: 1px solid rgba(0,255,136,0.2);
+  border-radius: 16px; padding: 30px; max-width: 450px; margin: 0 auto;
 }
+.glass-card h3 { letter-spacing: 1px; margin-bottom: 20px; font-weight: 500; color: #00FF88; }
+.glass-card input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid #333; background: #111; color: #fff; margin-bottom: 12px; font-size: 15px; }
+.glass-card .btn { width: 100%; }
+.glass-card small { font-size: 12px; color: #777; display: block; margin-top: 10px; }
 
-.tag { 
-  color: #00ff88; 
-  font-weight: 700; 
-  letter-spacing: 2px; 
-  font-size: 14px;
-}
-.hero h1 { 
-  font-size: clamp(2rem, 5vw, 2.8rem); /* Mobile pe khud chota ho jayega */
-  margin: 15px 0; 
-  line-height: 1.2; 
-}
-.hero p { 
-  opacity: 0.9; 
-  margin-bottom: 25px; 
-  line-height: 1.6;
-  font-size: clamp(0.9rem, 2.5vw, 1rem);
-}
+/* 2. WHITE/DARK SECTION */
+.section { padding: 70px 20px; text-align: center; background: #fff; }
+.section .logo-dark { font-size: 20px; font-weight: 700; letter-spacing: 2px; color: #00FF88; margin-bottom: 40px; }
+.section h2 { font-size: clamp(28px, 6vw, 40px); margin-bottom: 15px; }
+.section p { max-width: 650px; margin: 0 auto 25px; font-size: clamp(15px, 3vw, 16px); }
+.btn-outline-dark { background: transparent; color: #00FF88; border: 2px solid #00FF88; }
 
-.btns { display: flex; flex-wrap: wrap; gap: 12px; }
-.btns button {
-  padding: 14px 28px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: 0.3s;
-  font-size: 1rem;
-}
-.btn-primary { background: #00aaff; color: white; }
-.btn-primary:hover { background: #0088cc; }
-.btn-secondary { background: transparent; color: white; border: 2px solid white; }
-.btn-secondary:hover { background: white; color: black; }
+/* 3. FEATURES GRID - Mobile pe 1 column, Desktop pe 2 */
+.features { padding: 50px 20px; display: grid; grid-template-columns: 1fr; gap: 40px; } /* Default: Mobile */
+.feature-box { margin-bottom: 20px; text-align: center; }
+.feature-box h3 { font-size: 22px; margin-bottom: 10px; }
 
-.form-box {
-  background: rgba(0,0,0,0.75);
-  padding: 35px;
-  border-radius: 12px;
-  backdrop-filter: blur(5px);
-  width: 100%; /* Mobile pe full width le lega */
-}
-.form-box h3 { 
-  text-align: center; 
-  margin-bottom: 20px; 
-  letter-spacing: 1px;
-}
-.form-box input {
-  width: 100%;
-  padding: 14px;
-  margin-bottom: 15px;
-  border: none;
-  border-radius: 6px;
-  font-size: 16px; /* iPhone zoom issue fix */
-}
-.form-box button {
-  width: 100%;
-  padding: 14px;
-  background: #00aaff;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-weight: 700;
-  cursor: pointer;
-  font-size: 16px;
-  transition: 0.3s;
-}
-.form-box button:hover { background: #0088cc; }
-
-/* ========= Mobile Responsive: 768px se neeche ========= */
-@media (max-width: 768px) {
-  .container { 
-    grid-template-columns: 1fr; /* 2 Column -> 1 Column */
-    text-align: center; 
-    gap: 30px;
-  }
-  .hero { padding: 30px 15px; }
-  .btns { justify-content: center; }
-  .form-box { margin-top: 10px; padding: 25px 20px; }
+@media(min-width: 768px) { /* Tablet/Desktop */
+  .features { grid-template-columns: 1fr 1fr; text-align: left; }
+  .feature-box { text-align: left; }
 }
